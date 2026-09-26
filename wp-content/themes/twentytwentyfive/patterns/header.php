@@ -13,7 +13,7 @@ $home_url = home_url( '/' );
 <header class="ssk-header">
 	<div class="ssk-header-inner">
 		<div class="ssk-brand">
-			<a href="<?php echo esc_url( $home_url ); ?>" class="ssk-logo-link" title="SSK Digital Marketing - Growth & Performance Lab">
+			<a href="<?php echo esc_url( $home_url ); ?>" class="ssk-logo-link" title="SSK Digital Marketing - Growth &amp; Performance Lab">
 				<img src="<?php echo esc_url( $logo_url ); ?>" alt="SSK Digital Marketing" class="ssk-logo-img" />
 				<div class="ssk-brand-text">
 					<span class="ssk-brand-title">SSK <span class="ssk-brand-highlight">DIGITAL</span></span>
@@ -34,7 +34,7 @@ $home_url = home_url( '/' );
 
 		<div class="ssk-header-actions">
 			<a href="<?php echo esc_url( $home_url . 'omnichannel-customer-acquisition-scaling-framework-2024/' ); ?>" class="ssk-btn-cta">
-				<span>Growth Audit</span> 🚀
+				<span>Growth Audit</span> &#128640;
 			</a>
 			<button class="ssk-mobile-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.ssk-header').classList.toggle('ssk-mobile-open')">
 				<span class="ssk-bar"></span>

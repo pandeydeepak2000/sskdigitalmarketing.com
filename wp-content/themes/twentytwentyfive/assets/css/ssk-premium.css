@@ -1,3 +1,38 @@
+/* Accessibility Screen Reader & Skip Link Fix */
+.skip-link,
+#wp-skip-link,
+.screen-reader-text:not(:focus):not(:focus-within) {
+    position: absolute !important;
+    top: -9999px !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(1px, 1px, 1px, 1px) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+.skip-link:focus,
+#wp-skip-link:focus {
+    top: 10px !important;
+    left: 10px !important;
+    width: auto !important;
+    height: auto !important;
+    clip: auto !important;
+    clip-path: none !important;
+    background: #0f172a !important;
+    color: #ffffff !important;
+    padding: 10px 18px !important;
+    border-radius: 8px !important;
+    z-index: 999999 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap');
 
 :root {
@@ -35,14 +70,22 @@ body {
     top: 0 !important;
     z-index: 1000 !important;
     box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05) !important;
+    width: 100% !important;
 }
 .ssk-header-inner {
-    max-width: 1200px !important;
+    max-width: 1400px !important;
+    width: 100% !important;
     margin: 0 auto !important;
-    padding: 0.85rem 1.5rem !important;
+    padding: 0.75rem 2rem !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
+    gap: 1.5rem !important;
+    box-sizing: border-box !important;
+    flex-wrap: nowrap !important;
+}
+.ssk-brand {
+    flex-shrink: 0 !important;
 }
 .ssk-brand .ssk-logo-link {
     display: flex !important;
@@ -56,6 +99,7 @@ body {
     border-radius: 12px !important;
     object-fit: cover !important;
     box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25) !important;
+    flex-shrink: 0 !important;
 }
 .ssk-brand-title {
     font-family: 'Outfit', sans-serif !important;
@@ -65,6 +109,7 @@ body {
     display: block !important;
     line-height: 1.1 !important;
     letter-spacing: -0.02em !important;
+    white-space: nowrap !important;
 }
 .ssk-brand-sub {
     font-size: 0.65rem !important;
@@ -72,26 +117,43 @@ body {
     letter-spacing: 0.12em !important;
     color: var(--ssk-emerald) !important;
     display: block !important;
+    white-space: nowrap !important;
+}
+.ssk-nav {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
 }
 .ssk-nav-list {
     display: flex !important;
-    gap: 1.5rem !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
     list-style: none !important;
     margin: 0 !important;
     padding: 0 !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
 }
 .ssk-nav-item {
     text-decoration: none !important;
-    color: #475569 !important;
+    color: #334155 !important;
     font-weight: 600 !important;
-    font-size: 0.95rem !important;
-    padding: 0.5rem 0.75rem !important;
-    border-radius: 8px !important;
+    font-size: 0.92rem !important;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 9999px !important;
     transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+    display: inline-block !important;
 }
 .ssk-nav-item:hover, .ssk-nav-item.active {
     color: var(--ssk-blue) !important;
     background: #eff6ff !important;
+}
+.ssk-header-actions {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
 }
 .ssk-btn-cta {
     background: var(--ssk-grad) !important;
@@ -103,9 +165,11 @@ body {
     text-decoration: none !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.4rem !important;
+    gap: 0.45rem !important;
     box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3) !important;
     transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
 }
 .ssk-btn-cta:hover {
     transform: translateY(-2px) !important;
@@ -113,6 +177,65 @@ body {
 }
 .ssk-mobile-toggle {
     display: none !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 6px !important;
+}
+.ssk-mobile-toggle .ssk-bar {
+    width: 24px !important;
+    height: 2.5px !important;
+    background: #0f172a !important;
+    border-radius: 2px !important;
+    transition: all 0.3s ease !important;
+}
+
+@media (max-width: 1200px) {
+    .ssk-header-inner {
+        padding: 0.7rem 1.25rem !important;
+        gap: 0.75rem !important;
+    }
+    .ssk-nav-list {
+        gap: 0.4rem !important;
+    }
+    .ssk-nav-item {
+        font-size: 0.85rem !important;
+        padding: 0.45rem 0.65rem !important;
+    }
+    .ssk-btn-cta {
+        padding: 0.6rem 1.15rem !important;
+        font-size: 0.85rem !important;
+    }
+}
+@media (max-width: 992px) {
+    .ssk-mobile-toggle {
+        display: flex !important;
+    }
+    .ssk-nav {
+        display: none !important;
+    }
+    .ssk-header.ssk-mobile-open .ssk-nav {
+        display: block !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        background: #ffffff !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding: 1rem 1.5rem !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    }
+    .ssk-header.ssk-mobile-open .ssk-nav-list {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+    }
+    .ssk-header.ssk-mobile-open .ssk-nav-item {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
 }
 
 /* Hero Section */
