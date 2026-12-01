@@ -1,26 +1,33 @@
 <!-- wp:template-part {"slug":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"tbt-single-main","layout":{"type":"constrained","contentSize":"880px","wideSize":"1100px"}} -->
-<main class="wp-block-group tbt-single-main">
+<!-- wp:group {"tagName":"main","className":"ssk-article","layout":{"type":"constrained","contentSize":"760px","wideSize":"1080px"}} -->
+<main class="wp-block-group ssk-article">
 
-	<!-- wp:post-terms {"term":"category","className":"tbt-single-category"} /-->
-
-	<!-- wp:post-title {"level":1,"className":"tbt-single-title"} /-->
-
-	<!-- wp:group {"className":"tbt-single-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
-	<div class="wp-block-group tbt-single-meta">
-		<!-- wp:post-author-name {"isLink":false,"className":"tbt-author-badge"} /-->
-		<!-- wp:post-date {"format":"F j, Y","className":"tbt-date-badge"} /-->
+	<!-- wp:group {"className":"ssk-article-head","layout":{"type":"constrained","contentSize":"860px"}} -->
+	<div class="wp-block-group ssk-article-head">
+		<!-- wp:post-terms {"term":"category","className":"ssk-article-cat"} /-->
+		<!-- wp:post-title {"level":1,"className":"ssk-article-title"} /-->
+		<!-- wp:group {"className":"ssk-article-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+		<div class="wp-block-group ssk-article-meta">
+			<!-- wp:post-author-name {"isLink":false,"className":"ssk-meta-author"} /-->
+			<!-- wp:post-date {"format":"F j, Y","className":"ssk-meta-date"} /-->
+			<!-- wp:shortcode -->[ssk_reading_time]<!-- /wp:shortcode -->
+		</div>
+		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:post-featured-image {"aspectRatio":"16/9","className":"tbt-single-featured-image"} /-->
+	<!-- wp:post-featured-image {"aspectRatio":"16/9","align":"wide","className":"ssk-article-image"} /-->
 
-	<!-- wp:post-content {"className":"tbt-single-content"} /-->
+	<!-- wp:post-content {"className":"ssk-article-content","layout":{"type":"constrained"}} /-->
 
-	<!-- wp:group {"className":"tbt-article-footer","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group tbt-article-footer">
-		<!-- wp:pattern {"slug":"twentytwentyfive/post-navigation"} /-->
+	<!-- wp:post-terms {"term":"post_tag","className":"ssk-article-tags"} /-->
+
+	<!-- wp:shortcode -->[ssk_author_box]<!-- /wp:shortcode -->
+
+	<!-- wp:group {"align":"wide","className":"ssk-article-more","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide ssk-article-more">
+		<!-- wp:shortcode -->[ssk_related_posts]<!-- /wp:shortcode -->
 	</div>
 	<!-- /wp:group -->
 

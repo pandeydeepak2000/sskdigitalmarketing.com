@@ -4,85 +4,54 @@
  * Slug: twentytwentyfive/footer
  * Categories: footer
  * Block Types: core/template-part/footer
- * Description: SSK Digital Marketing Luxury Agency Footer
+ * Description: SSK Digital Marketing site footer.
  */
-$logo_url = home_url( '/wp-content/uploads/ssk-nav-logo.jpg' );
-$home_url = home_url( '/' );
+$ssk_home = home_url( '/' );
+$ssk_logo = get_parent_theme_file_uri( 'assets/images/ssk-logo.svg' );
 ?>
 <!-- wp:html -->
 <footer class="ssk-footer">
-	<div class="ssk-footer-inner">
+	<div class="ssk-wrap">
 		<div class="ssk-footer-grid">
-			<!-- Col 1: About Agency -->
-			<div class="ssk-footer-col ssk-footer-about">
-				<div class="ssk-brand">
-					<a href="<?php echo esc_url( $home_url ); ?>" class="ssk-logo-link">
-						<img src="<?php echo esc_url( $logo_url ); ?>" alt="SSK Digital Marketing" class="ssk-logo-img" />
-						<div class="ssk-brand-text">
-							<span class="ssk-brand-title">SSK <span class="ssk-brand-highlight">DIGITAL</span></span>
-							<span class="ssk-brand-sub">PERFORMANCE &amp; GROWTH LAB</span>
-						</div>
-					</a>
-				</div>
-				<p class="ssk-footer-desc">
-					SSK Digital Marketing is an elite performance growth agency specializing in AI-driven media buying, high-intent SEO acquisition architecture, and full-funnel conversion engineering for modern enterprises.
-				</p>
-				<div class="ssk-trust-metrics">
-					<div class="ssk-metric-item">
-						<strong>$35M+</strong>
-						<span>Client Pipeline Generated</span>
-					</div>
-					<div class="ssk-metric-item">
-						<strong>5.2x</strong>
-						<span>Average Blended ROAS</span>
-					</div>
+			<div class="ssk-footer-about">
+				<a href="<?php echo esc_url( $ssk_home ); ?>" class="ssk-brand ssk-brand--light">
+					<img src="<?php echo esc_url( $ssk_logo ); ?>" alt="" width="40" height="40" class="ssk-brand-mark" loading="lazy" />
+					<span class="ssk-brand-text">
+						<span class="ssk-brand-name">SSK <em>Digital</em></span>
+						<span class="ssk-brand-tag">Marketing Journal</span>
+					</span>
+				</a>
+				<p>Clear, practical guides on SEO, paid advertising, marketing automation and conversion optimisation &mdash; written for founders, marketers and small teams who want to grow without wasting budget.</p>
+			</div>
+
+			<div>
+				<h2 class="ssk-footer-heading">Topics</h2>
+				<div class="ssk-footer-links">
+					<?php echo ssk_topic_links( 'ssk-footer-link' ); // phpcs:ignore ?>
 				</div>
 			</div>
 
-			<!-- Col 2: Growth Solutions -->
-			<div class="ssk-footer-col">
-				<h4 class="ssk-footer-heading">Growth Solutions</h4>
-				<ul class="ssk-footer-links">
-					<li><a href="<?php echo esc_url( $home_url . 'category/growth-engineering/' ); ?>">Revenue Architecture</a></li>
-					<li><a href="<?php echo esc_url( $home_url . 'category/ai-automation/' ); ?>">AI Marketing Workflows</a></li>
-					<li><a href="<?php echo esc_url( $home_url . 'category/performance-marketing/' ); ?>">Performance Media &amp; PPC</a></li>
-					<li><a href="<?php echo esc_url( $home_url . 'category/conversion-funnels/' ); ?>">Conversion Rate Optimization</a></li>
-					<li><a href="<?php echo esc_url( $home_url . 'category/performance-marketing/' ); ?>">Server-Side Attribution</a></li>
-				</ul>
+			<div>
+				<h2 class="ssk-footer-heading">Site</h2>
+				<div class="ssk-footer-links">
+					<a class="ssk-footer-link" href="<?php echo esc_url( $ssk_home . 'about-us/' ); ?>">About us</a>
+					<a class="ssk-footer-link" href="<?php echo esc_url( $ssk_home . 'contact-us/' ); ?>">Contact</a>
+					<a class="ssk-footer-link" href="<?php echo esc_url( $ssk_home . 'privacy-policy/' ); ?>">Privacy Policy</a>
+					<a class="ssk-footer-link" href="<?php echo esc_url( $ssk_home . 'terms-of-service/' ); ?>">Terms of Service</a>
+					<a class="ssk-footer-link" href="<?php echo esc_url( $ssk_home . 'disclaimer/' ); ?>">Disclaimer</a>
+				</div>
 			</div>
 
-			<!-- Col 3: Company & Trust -->
-			<div class="ssk-footer-col">
-				<h4 class="ssk-footer-heading">Company &amp; Legal</h4>
-				<ul class="ssk-footer-links">
-					<li><a href="<?php echo esc_url( $home_url . 'about-us/' ); ?>">About SSK Agency</a></li>
-					<li><a href="<?php echo esc_url( $home_url . 'contact-us/' ); ?>">Request Agency Audit</a></li>
-					<li><a href="<?php echo esc_url( $home_url . 'privacy-policy/' ); ?>">Privacy Policy</a></li>
-					<li><a href="<?php echo esc_url( $home_url . 'terms-of-service/' ); ?>">Terms of Service</a></li>
-					<li><a href="<?php echo esc_url( $home_url . 'disclaimer/' ); ?>">Earnings Disclaimer</a></li>
-				</ul>
-			</div>
-
-			<!-- Col 4: Newsletter -->
-			<div class="ssk-footer-col ssk-footer-newsletter">
-				<h4 class="ssk-footer-heading">Executive Growth Intel</h4>
-				<p class="ssk-newsletter-desc">Subscribe for bi-weekly deep dives into high-converting funnel breakdowns, algorithm updates, and proprietary ad testing frameworks.</p>
-				<form class="ssk-newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to SSK Executive Growth Intel!');">
-					<input type="email" placeholder="Corporate email address..." required class="ssk-newsletter-input" />
-					<button type="submit" class="ssk-newsletter-btn">Get Growth Intel</button>
-				</form>
-				<span class="ssk-ssl-badge">🔒 256-Bit SSL Encrypted • No Spam Guarantee</span>
+			<div>
+				<h2 class="ssk-footer-heading">Get in touch</h2>
+				<p>Questions, corrections or topic ideas? We read every message.</p>
+				<a class="ssk-footer-btn" href="<?php echo esc_url( $ssk_home . 'contact-us/' ); ?>">Contact us &rarr;</a>
 			</div>
 		</div>
 
-		<!-- Footer Bottom -->
 		<div class="ssk-footer-bottom">
-			<p>&copy; <?php echo date( 'Y' ); ?> SSK Digital Marketing LLC. All rights reserved. Built for high-growth enterprises.</p>
-			<div class="ssk-trust-tags">
-				<span>🏆 Google Premier Agency</span>
-				<span>⚡ Meta Certified Partner</span>
-				<span>🛡️ SOC-2 &amp; GDPR Compliant</span>
-			</div>
+			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> SSK Digital Marketing. All rights reserved.</p>
+			<p><a href="<?php echo esc_url( $ssk_home . 'wp-sitemap.xml' ); ?>">Sitemap</a> &middot; <a href="<?php echo esc_url( $ssk_home . 'privacy-policy/' ); ?>">Privacy</a></p>
 		</div>
 	</div>
 </footer>

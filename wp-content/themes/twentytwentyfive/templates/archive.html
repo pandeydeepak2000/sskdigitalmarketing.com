@@ -1,9 +1,16 @@
 <!-- wp:template-part {"slug":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--60)">
-	<!-- wp:query-title {"type":"archive"} /-->
-	 <!-- wp:term-description /-->
+<!-- wp:group {"tagName":"main","className":"ssk-listing","layout":{"type":"default"}} -->
+<main class="wp-block-group ssk-listing">
+	<!-- wp:group {"className":"ssk-listing-head","layout":{"type":"default"}} -->
+	<div class="wp-block-group ssk-listing-head">
+		<!-- wp:paragraph {"className":"ssk-eyebrow"} -->
+		<p class="ssk-eyebrow">Topic</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:query-title {"type":"archive","showPrefix":false,"className":"ssk-listing-title"} /-->
+		<!-- wp:term-description {"className":"ssk-listing-desc"} /-->
+	</div>
+	<!-- /wp:group -->
 	<!-- wp:pattern {"slug":"twentytwentyfive/template-query-loop"} /-->
 </main>
 <!-- /wp:group -->

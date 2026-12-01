@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-label="Illustration of a marketing growth dashboard">
+  <circle cx="300" cy="220" r="200" fill="#f2a33a" opacity=".14"/>
+  <circle cx="430" cy="70" r="46" fill="#ef6f4c" opacity=".9"/>
+  <!-- main card -->
+  <rect x="40" y="70" width="380" height="290" rx="22" fill="#faf6ee"/>
+  <rect x="68" y="98" width="120" height="12" rx="6" fill="#0d4d45" opacity=".85"/>
+  <rect x="68" y="120" width="76" height="9" rx="4.5" fill="#0d4d45" opacity=".3"/>
+  <!-- chart grid -->
+  <g stroke="#0d4d45" stroke-opacity=".1" stroke-width="2">
+    <line x1="68" y1="170" x2="392" y2="170"/>
+    <line x1="68" y1="220" x2="392" y2="220"/>
+    <line x1="68" y1="270" x2="392" y2="270"/>
+    <line x1="68" y1="320" x2="392" y2="320"/>
+  </g>
+  <!-- bars -->
+  <g fill="#0d4d45" opacity=".18">
+    <rect x="84" y="268" width="30" height="52" rx="6"/>
+    <rect x="136" y="248" width="30" height="72" rx="6"/>
+    <rect x="188" y="258" width="30" height="62" rx="6"/>
+    <rect x="240" y="222" width="30" height="98" rx="6"/>
+    <rect x="292" y="198" width="30" height="122" rx="6"/>
+  </g>
+  <rect x="344" y="160" width="30" height="160" rx="6" fill="#f2a33a"/>
+  <!-- trend line -->
+  <path d="M84 290 C 130 280, 160 250, 200 252 S 270 220, 300 196 S 350 160, 372 140" fill="none" stroke="#ef6f4c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="372" cy="140" r="9" fill="#ef6f4c" stroke="#faf6ee" stroke-width="4"/>
+  <!-- floating stat card -->
+  <rect x="300" y="300" width="190" height="96" rx="18" fill="#10201d"/>
+  <text x="324" y="340" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="700" fill="#faf6ee" opacity=".7">Organic traffic</text>
+  <text x="324" y="376" font-family="Literata, Georgia, serif" font-size="30" font-weight="700" fill="#f2a33a">+128%</text>
+  <path d="M440 372 l14 -16 l14 16" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- small pill card -->
+  <rect x="0" y="22" width="170" height="58" rx="16" fill="#10201d"/>
+  <circle cx="30" cy="51" r="11" fill="#f2a33a"/>
+  <text x="52" y="57" font-family="Manrope, Arial, sans-serif" font-size="15" font-weight="700" fill="#faf6ee">SEO · Ads · CRO</text>
+</svg>

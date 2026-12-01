@@ -1,14 +1,29 @@
-# WordPress Cache and temporary logs
-wp-content/cache/
-wp-content/backuply/
-wp-content/speedycache-config/
+# --- Secrets & server-only files (never commit) ---
+wp-config.php
+wp-config-local.php
+*.sql
+*.sql.gz
+.user.ini
+php.ini
 error_log
 *.log
 
-# Windows thumbnail caches
+# --- WordPress cache / backups / generated ---
+wp-content/cache/
+wp-content/backuply/
+wp-content/speedycache-config/
+wp-content/upgrade/
+# Image sub-sizes are generated on the server by deploy/ssk-setup.php
+wp-content/uploads/ssk-covers/*-[0-9]*x[0-9]*.*
+
+# --- Local tooling ---
+.claude/
+.vscode/
+.idea/
+
+# --- OS junk ---
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
-
-wp-config-local.php
+.DS_Store

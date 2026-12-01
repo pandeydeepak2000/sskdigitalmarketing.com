@@ -4,39 +4,37 @@
  * Slug: twentytwentyfive/template-query-loop
  * Categories: query
  * Block Types: core/query
- * Description: Modern 3-Column Agency Card Grid
+ * Description: SSK article card grid.
  */
 ?>
-<!-- wp:query {"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true,"taxQuery":null,"parents":[]},"align":"full","layout":{"type":"default"}} -->
-<div class="wp-block-query alignfull">
-	<!-- wp:post-template {"align":"full","layout":{"type":"default"}} -->
-		<!-- wp:group {"className":"tbt-card-body","layout":{"type":"constrained"}} -->
-		<div class="wp-block-group tbt-card-body">
-			<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9"} /-->
-			<!-- wp:post-terms {"term":"category","className":"tbt-post-category"} /-->
-			<!-- wp:post-title {"isLink":true,"fontSize":"large"} /-->
-			<!-- wp:post-excerpt {"moreText":"Read Strategic Blueprint →"} /-->
-			<!-- wp:post-date {"isLink":true,"fontSize":"small"} /-->
+<!-- wp:query {"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true,"taxQuery":null,"parents":[]},"className":"ssk-loop","layout":{"type":"default"}} -->
+<div class="wp-block-query ssk-loop">
+	<!-- wp:post-template {"className":"ssk-cards","layout":{"type":"default"}} -->
+		<!-- wp:group {"className":"ssk-card","layout":{"type":"default"}} -->
+		<div class="wp-block-group ssk-card">
+			<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","className":"ssk-card-media"} /-->
+			<!-- wp:group {"className":"ssk-card-body","layout":{"type":"default"}} -->
+			<div class="wp-block-group ssk-card-body">
+				<!-- wp:post-terms {"term":"category","className":"ssk-card-cat"} /-->
+				<!-- wp:post-title {"isLink":true,"level":3,"className":"ssk-card-title"} /-->
+				<!-- wp:post-excerpt {"moreText":"Read article →","excerptLength":24,"className":"ssk-card-excerpt"} /-->
+				<!-- wp:post-date {"format":"M j, Y","className":"ssk-card-date"} /-->
+			</div>
+			<!-- /wp:group -->
 		</div>
 		<!-- /wp:group -->
 	<!-- /wp:post-template -->
-	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-	<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-		<!-- wp:query-no-results -->
-		<!-- wp:paragraph -->
-		<p>No blueprints found.</p>
-		<!-- /wp:paragraph -->
-		<!-- /wp:query-no-results -->
-	</div>
-	<!-- /wp:group -->
-	<!-- wp:group {"align":"wide","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group alignwide">
-		<!-- wp:query-pagination {"paginationArrow":"arrow","align":"wide","layout":{"type":"flex","justifyContent":"space-between"}} -->
-			<!-- wp:query-pagination-previous /-->
-			<!-- wp:query-pagination-numbers /-->
-			<!-- wp:query-pagination-next /-->
-		<!-- /wp:query-pagination -->
-	</div>
-	<!-- /wp:group -->
+
+	<!-- wp:query-no-results -->
+	<!-- wp:paragraph {"className":"ssk-empty"} -->
+	<p class="ssk-empty">No articles found. Try a different search or browse the topics above.</p>
+	<!-- /wp:paragraph -->
+	<!-- /wp:query-no-results -->
+
+	<!-- wp:query-pagination {"paginationArrow":"arrow","className":"ssk-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+		<!-- wp:query-pagination-previous /-->
+		<!-- wp:query-pagination-numbers /-->
+		<!-- wp:query-pagination-next /-->
+	<!-- /wp:query-pagination -->
 </div>
 <!-- /wp:query -->

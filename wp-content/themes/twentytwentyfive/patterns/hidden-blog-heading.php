@@ -2,40 +2,34 @@
 /**
  * Title: Hidden blog heading
  * Slug: twentytwentyfive/hidden-blog-heading
- * Description: SSK Digital Marketing Executive Hero Banner
+ * Description: SSK Digital Marketing home hero.
  * Inserter: no
  */
-$home_url = home_url( '/' );
+$ssk_count = (int) wp_count_posts()->publish;
 ?>
 <!-- wp:html -->
-<section class="ssk-hero-section">
-	<div class="ssk-hero-glow"></div>
-	<div class="ssk-hero-content">
-		<div class="ssk-hero-badge">
-			<span class="ssk-badge-icon">⚡</span>
-			<span>DATA • SCALE • ACQUISITION</span>
+<section class="ssk-hero">
+	<div class="ssk-wrap ssk-hero-grid">
+		<div class="ssk-hero-copy">
+			<p class="ssk-eyebrow">Digital marketing, explained simply</p>
+			<h1 class="ssk-hero-title">Practical guides to grow <em>traffic, leads</em> &amp; revenue.</h1>
+			<p class="ssk-hero-lead">Step-by-step playbooks on SEO, Google &amp; Meta ads, marketing automation and conversion optimisation &mdash; tested, plain-English and free to read.</p>
+			<div class="ssk-hero-actions">
+				<a class="ssk-btn" href="#latest">Read the latest</a>
+				<a class="ssk-btn ssk-btn--ghost" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About SSK</a>
+			</div>
+			<div class="ssk-hero-topics" aria-label="Topics">
+				<?php echo ssk_topic_links( 'ssk-pill' ); // phpcs:ignore ?>
+			</div>
 		</div>
-		<h1 class="ssk-hero-title">
-			Next-Gen Digital Marketing &amp; <span class="ssk-gradient-text">High-Velocity Customer Growth</span>
-		</h1>
-		<p class="ssk-hero-subtitle">
-			We engineer predictable client acquisition pipelines, dominate competitive search keywords, and scale multi-channel paid media for ambitious brands and enterprise leaders.
-		</p>
-		<div class="ssk-hero-tags">
-			<a href="<?php echo esc_url( $home_url . 'category/growth-engineering/' ); ?>" class="ssk-pill">#GrowthEngineering</a>
-			<a href="<?php echo esc_url( $home_url . 'category/ai-automation/' ); ?>" class="ssk-pill">#AIAutomation</a>
-			<a href="<?php echo esc_url( $home_url . 'category/performance-marketing/' ); ?>" class="ssk-pill">#PaidMedia</a>
-			<a href="<?php echo esc_url( $home_url . 'category/conversion-funnels/' ); ?>" class="ssk-pill">#ConversionRate</a>
-			<a href="<?php echo esc_url( $home_url . 'category/performance-marketing/' ); ?>" class="ssk-pill">#ROASScaling</a>
+		<div class="ssk-hero-art">
+			<img src="<?php echo esc_url( get_parent_theme_file_uri( 'assets/images/ssk-hero.svg' ) ); ?>" alt="" width="520" height="440" fetchpriority="high" />
 		</div>
 	</div>
 </section>
 
-<div class="ssk-section-header">
-	<div class="ssk-section-title-wrap">
-		<span class="ssk-section-bar"></span>
-		<h2 class="ssk-section-title">Featured Growth Blueprints &amp; Case Studies</h2>
-		<span class="ssk-badge-count"><?php echo (int) wp_count_posts()->publish; ?> Blueprints</span>
-	</div>
+<div class="ssk-wrap ssk-section-head" id="latest">
+	<h2 class="ssk-section-title">Latest articles</h2>
+	<span class="ssk-count"><?php echo esc_html( $ssk_count . ( 1 === $ssk_count ? ' article' : ' articles' ) ); ?></span>
 </div>
 <!-- /wp:html -->

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SSK Digital Marketing">
+  <rect width="64" height="64" rx="16" fill="#0d4d45"/>
+  <rect x="13" y="36" width="8" height="15" rx="2.5" fill="#faf6ee"/>
+  <rect x="28" y="28" width="8" height="23" rx="2.5" fill="#faf6ee"/>
+  <rect x="43" y="19" width="8" height="32" rx="2.5" fill="#f2a33a"/>
+  <path d="M12 29 L27 19 L35 23 L49 11" fill="none" stroke="#ef6f4c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="11" r="3.5" fill="#ef6f4c"/>
+</svg>
