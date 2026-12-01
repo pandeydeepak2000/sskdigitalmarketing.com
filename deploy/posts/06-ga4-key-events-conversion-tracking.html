@@ -1,0 +1,94 @@
+<!--
+title: How to Track Conversions in Google Analytics 4 (Key Events) – A Beginner's Setup Guide
+slug: ga4-key-events-conversion-tracking
+category: performance-marketing
+excerpt: Set up conversion tracking in GA4 step by step: install the tag, create events for form submissions, calls and WhatsApp clicks, mark them as key events and use them in Google Ads.
+cover_label: Analytics
+cover_title: Track Conversions in GA4: Key Events Setup
+art: chart
+-->
+<p>If you do not track conversions, you are marketing blind. You might know how many people visited your website, but not how many of them called, filled in a form or bought something, and you certainly cannot tell which channel brought them.</p>
+
+<p>Google Analytics 4 (GA4) can track all of this for free. In GA4, the actions that matter most to your business are called <strong>key events</strong> (Google renamed "conversions" to "key events" in 2024; in Google Ads they are still called conversions). This guide shows you how to set them up without being a developer.</p>
+
+<h2>Step 1: Create a GA4 property and install the tag</h2>
+
+<ol>
+<li>Go to <strong>analytics.google.com</strong>, create an account and a property for your website.</li>
+<li>Add a <strong>Web data stream</strong> with your website URL. GA4 gives you a <strong>Measurement ID</strong> that looks like <code>G-XXXXXXXXXX</code>.</li>
+<li>Install the tag. On WordPress you can paste the Measurement ID into your theme's settings or a trusted plugin; on other platforms use Google Tag Manager or the built-in integration.</li>
+<li>Open your website, then check the <strong>Realtime</strong> report in GA4. If you see yourself as an active user, the tag works.</li>
+</ol>
+
+<h2>Step 2: Turn on Enhanced Measurement</h2>
+
+<p>In the web data stream settings, keep <strong>Enhanced measurement</strong> switched on. It automatically tracks page views, scrolls, outbound link clicks, site search, video engagement, file downloads and some form interactions, with no extra code.</p>
+
+<h2>Step 3: Decide which actions are key events</h2>
+
+<p>Do not mark everything as a key event. Choose the 2–5 actions that represent real business value, for example:</p>
+
+<ul>
+<li>A contact or quote form submitted (thank-you page viewed)</li>
+<li>A click on your phone number (<code>tel:</code> link)</li>
+<li>A click on your WhatsApp button (<code>wa.me</code> link)</li>
+<li>A completed purchase</li>
+<li>A newsletter or webinar sign-up</li>
+</ul>
+
+<h2>Step 4: Create events without code</h2>
+
+<p>GA4 lets you create new events based on existing ones, directly in the interface. Go to <strong>Admin → Data display → Events → Create event</strong>.</p>
+
+<p><strong>Form submission using a thank-you page:</strong> the most reliable method is to send people to a thank-you page (for example <code>/thank-you/</code>) after they submit a form. Then create an event:</p>
+
+<ul>
+<li>Custom event name: <code>generate_lead</code></li>
+<li>Matching conditions: <code>event_name</code> equals <code>page_view</code> <em>and</em> <code>page_location</code> contains <code>/thank-you/</code></li>
+</ul>
+
+<p><strong>Phone and WhatsApp clicks:</strong> Enhanced measurement records outbound clicks as the <code>click</code> event with a <code>link_url</code> parameter. Create events such as:</p>
+
+<ul>
+<li><code>whatsapp_click</code>: <code>event_name</code> equals <code>click</code> and <code>link_url</code> contains <code>wa.me</code></li>
+</ul>
+
+<p>Phone links (<code>tel:</code>) are not always recorded as outbound clicks, so for reliable call tracking use Google Tag Manager: create a trigger for "Just Links" where the Click URL starts with <code>tel:</code>, and a GA4 event tag named <code>phone_click</code>.</p>
+
+<h2>Step 5: Mark them as key events</h2>
+
+<p>Once each event has fired at least once (test it yourself), go to <strong>Admin → Data display → Events</strong> and click the star icon to <strong>mark it as a key event</strong>. You can also create the key event in advance by typing the event name exactly.</p>
+
+<h2>Step 6: Test everything</h2>
+
+<ul>
+<li>Use <strong>DebugView</strong> (Admin → Data display → DebugView) together with the Google Tag Assistant browser extension to watch events fire in real time.</li>
+<li>Submit your own form, click your WhatsApp button and confirm each event appears.</li>
+<li>Remember that standard reports can take 24–48 hours to show new data.</li>
+</ul>
+
+<h2>Step 7: Connect GA4 to Google Ads</h2>
+
+<p>If you run <a href="/google-ads-for-beginners/">Google Ads</a>, link the two accounts in <strong>GA4 Admin → Product links → Google Ads links</strong>. Then in Google Ads, go to <strong>Goals → Conversions → New conversion action → Import → Google Analytics 4</strong> and select your key events. Now Google Ads can optimise bids for real business results.</p>
+
+<h2>Step 8: Tag your campaigns with UTM parameters</h2>
+
+<p>For channels GA4 cannot recognise automatically (WhatsApp broadcasts, email newsletters, QR codes, influencer links), add UTM parameters to your links:</p>
+
+<p><code>https://example.com/offer/?utm_source=whatsapp&amp;utm_medium=broadcast&amp;utm_campaign=diwali_sale</code></p>
+
+<p>Use lowercase and keep your naming consistent, otherwise "WhatsApp" and "whatsapp" will appear as two different sources in your reports.</p>
+
+<h2>Where to see the results</h2>
+
+<ul>
+<li><strong>Reports → Acquisition → Traffic acquisition:</strong> sessions and key events by channel.</li>
+<li><strong>Reports → Engagement → Pages and screens:</strong> which pages lead to key events.</li>
+<li><strong>Advertising → Attribution:</strong> how different channels contribute along the customer journey.</li>
+</ul>
+
+<h2>Privacy and consent</h2>
+
+<p>Mention Google Analytics in your privacy policy. If you have visitors from the EEA or UK, you need a consent banner and should implement <strong>Consent Mode</strong> so Google tags respect each visitor's choices.</p>
+
+<p>Proper tracking turns "I think Instagram works" into "Instagram brought 42 leads at ₹310 each last month". That clarity is what lets you spend more on what works and cut what does not.</p>

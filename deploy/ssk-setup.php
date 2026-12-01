@@ -151,6 +151,10 @@ if ( $force || (int) get_option( 'ssk_setup_version', 0 ) < $version ) {
 	update_option( 'ssk_setup_version', $version );
 }
 
+/* ---------------------------------------------- Articles (deploy/posts) */
+require __DIR__ . '/ssk-posts.php';
+ssk_import_posts( __DIR__ . '/posts', $force );
+
 /* -------------------------------------------------- Featured images */
 $covers = array(
 	'ai-driven-digital-marketing-growth-automation-2024'      => array( 'ai-marketing-automation-cover.jpg', 'AI-driven digital marketing automation illustration' ),
