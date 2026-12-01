@@ -16,7 +16,7 @@
  *  - saves AdSense / GA4 / Search Console ids (Settings → Ads & Analytics)
  */
 
-if ( 'cli' !== PHP_SAPI ) {
+if ( 'cli' !== PHP_SAPI && isset( $_SERVER['REQUEST_METHOD'] ) ) {
 	http_response_code( 404 );
 	exit;
 }

@@ -4,7 +4,7 @@
  * Used by deploy/ssk-setup.php. Edit freely, then run: php deploy/ssk-setup.php --force
  */
 
-if ( 'cli' !== PHP_SAPI ) {
+if ( 'cli' !== PHP_SAPI && isset( $_SERVER['REQUEST_METHOD'] ) ) {
 	http_response_code( 404 );
 	exit;
 }
