@@ -151,6 +151,37 @@ if ( $force || (int) get_option( 'ssk_setup_version', 0 ) < $version ) {
 	update_option( 'ssk_setup_version', $version );
 }
 
+/* ---------------------------- v3: refresh dated titles of the first posts */
+if ( (int) get_option( 'ssk_setup_version', 0 ) < 3 ) {
+	$retitle = array(
+		'ai-driven-digital-marketing-growth-automation-2024'      => 'AI-Driven Digital Marketing: How Smart Teams Automate Growth and Build Pipeline',
+		'omnichannel-customer-acquisition-scaling-framework-2024' => 'Omnichannel Customer Acquisition: A Practical Framework for B2B and E-Commerce',
+	);
+	foreach ( $retitle as $slug => $title ) {
+		$p = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( $p && false !== strpos( $p->post_title, '2024' ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $p->ID, 'post_title' => $title ) ) );
+			ssk_log( "title refreshed for /$slug/ (URL unchanged)" );
+		}
+	}
+	update_option( 'ssk_setup_version', 3 );
+}
+
+/* ------------------------------------- Category descriptions (if empty) */
+$cat_desc = array(
+	'growth-engineering'    => 'Guides on SEO, keyword research, local search and content strategy to grow free, long-term traffic from Google.',
+	'ai-automation'         => 'Practical ways to use AI tools, chatbots and no-code automation in marketing – saving time without losing the human touch.',
+	'performance-marketing' => 'Step-by-step guides to Google Ads, Meta ads, budgets and conversion tracking so every rupee of ad spend is measurable.',
+	'conversion-funnels'    => 'Landing pages, WhatsApp, email and funnel tactics that turn visitors into leads and customers.',
+);
+foreach ( $cat_desc as $slug => $desc ) {
+	$term = get_term_by( 'slug', $slug, 'category' );
+	if ( $term && '' === trim( $term->description ) ) {
+		wp_update_term( $term->term_id, 'category', array( 'description' => $desc ) );
+		ssk_log( "description added to category /$slug/" );
+	}
+}
+
 /* ---------------------------------------------- Articles (deploy/posts) */
 require __DIR__ . '/ssk-posts.php';
 ssk_import_posts( __DIR__ . '/posts', $force );
